@@ -3,6 +3,8 @@
 > **Motto: "Reimagining the Possible"**  
 > An art project visualizing a cleaner, greener, and more organized urban future.
 
+**Live site:** [imagineindiaai.com](https://imagineindiaai.com)
+
 ## 📖 About
 
 **Imagine India** is a collaborative visionary art project. It enables citizens to upload photos of chaotic urban spaces and uses AI to paint a picture of **"what could be."**
@@ -19,9 +21,10 @@ This is not a complaint portal or an enforcement tool. It is a **digital canvas*
 
 | Platform | Handle/Link |
 | :--- | :--- |
+| **Website** | [imagineindiaai.com](https://imagineindiaai.com) 🌐 |
 | **GitHub** | [Source Code](https://github.com/mehulbhardwaj/civicMirror) 💻 |
 | **Reddit** | [r/ImagineIndia](https://reddit.com/r/imagineindia) 🇮🇳 |
-| **Twitter/X** | `@ImagineIndiaAI` (Coming Soon) |
+| **Twitter/X** | `@ImagineIndAI` |
 
 ## �️ System Behavior Contract (Non-Negotiable)
 
@@ -81,26 +84,47 @@ We use a serverless, "monolithic" approach for speed and simplicity.
 
 ---
 
-## 📣 Social Bot Integration (Phase 2)
+## 📣 Phase 2: Social & Customization (Roadmap)
 
-Civic Mirror is designed to live where the conversation happens: **X (Twitter)** and **Reddit**.
+We are expanding Imagine India to be fully interactive on social platforms, allowing users to guide the transformation.
 
-### 🐦 Twitter (X) Bot
-*   **Handle:** `@ImagineIndiaAI` (Proposed)
-*   **Mechanism:** account activity API / Webhooks.
-*   **Flow:**
-    1.  User tweets an image and mentions `@CivicMirrorFix`.
-    2.  Twitter API sends payload to `api/webhooks/twitter`.
-    3.  System processes image (same pipeline as web).
-    4.  System replies to the tweet with the "After" image and constructive caption.
-    5.  **Strict Rule:** Bot only replies when tagged. Never unsolicited.
+### 1. User Inputs
+To make the vision more relevant, we will allow two optional inputs:
+*   **📍 Location (City/Area):** E.g., "Bangalore, Indiranagar" or "Mumbai, Bandra". *Why?* To help the AI pick native plants (e.g., Bougainvillea in Bangalore vs. Palms in Goa) and local architectural styles.
+*   **💭 Custom One-Liner:** A specific instruction from the user. E.g., "Clear the footpath," "Add a bike lane," "Fix the potholes," or "Make it walkable."
 
-### 🤖 Reddit Bot
-*   **Communities:** r/UrbanPlanning, r/CityPorn, Local City Subreddits (with permission).
-*   **Mechanism:** PRAW (Python Reddit API Wrapper) running on a scheduled Cloud Function or Worker.
-*   **Flow:**
-    1.  Bot monitors mentions `u/CivicMirrorBot`.
-    2.  Fetches image -> Processes -> Replies with Imgur/Firebase link to result.
+### 2. 🐦 X (Twitter) Experience
+*   **Trigger:** User replies to a photo or posts a photo tagging `@ImagineIndiaAI`.
+### 2. 🐦 X (Twitter) Experience
+*   **Trigger:** User replies to a photo or posts a photo tagging `@ImagineIndiaAI`.
+### 2. 🐦 X (Twitter) Bot
+*   **Philosophy:** "Meet them in the feed."
+*   **Trigger:** User replies to a photo or tweets an image tagging `@ImagineIndAI`.
+*   **Architecture:** 
+    *   Uses a **Firebase HTTPS Function** as a Webhook listener for Twitter's Account Activity API.
+    *   **No new servers needed.** It runs on the same infrastructure as the web app.
+*   **Experience:**
+    1.  User: *"@ImagineIndAI fix this mess in Indiranagar traffic."*
+    2.  Bot: Replies in ~30s with the "After" visualization.
+    3.  **Viral Hook:** The reply includes a "Share with 1-Click" link to tag local authorities.
+
+### 3. 🤖 Reddit Bot
+*   **Philosophy:** "Deep Community Engagement."
+*   **Trigger:** Mentions `u/ImagineIndiaBot` in comments.
+*   **Architecture:**
+    *   Uses a **Firebase Scheduled Function** (running every 2 mins) to scan for new mentions using `snoowrap`.
+    *   **Cost-Effective:** Only runs when needed.
+*   **Experience:**
+    1.  Bot detects mention.
+    2.  Generates image + "Civic Report" (text summary of fixes).
+    3.  Posts a comment with the Imgur/Firebase link.
+
+### 4. 🌍 Location Intelligence
+*   **Feature:** The bots will parse the text for location keywords (e.g., "Mumbai", "Bangalore").
+*   **Impact:** The AI will adapt its style (e.g., yellow-black taxis for Mumbai, green rickshaws for Delhi) based on this context.
+
+### 4. Interactive Gallery
+The web gallery will be updated to filter by City/Location, creating a "Civic Health Map" of user-submitted improvements.
 
 ---
 
